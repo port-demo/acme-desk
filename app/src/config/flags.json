@@ -1,1 +1,5 @@
-{ "fast_search": true, "new_ticket_view": false, "exp_ticket_quick_reply": false }
+{
+  "fast_search": true,
+  "new_ticket_view": true,
+  "exp_ticket_quick_reply": false
+}
