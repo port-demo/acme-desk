@@ -13,8 +13,11 @@ const RANK = { high: 3, medium: 2, low: 1 };
 
 export const openCount = (list) => list.filter((t) => t.status === 'open').length;
 
-// BUG (planted, issue #2): search is case-sensitive, so "invoice" finds nothing.
-export const search = (list, q) => list.filter((t) => t.title.includes(q));
+// Case-insensitive title search.
+export const search = (list, q) => {
+  const needle = q.toLowerCase();
+  return list.filter((t) => t.title.toLowerCase().includes(needle));
+};
 
 // BUG (planted, issue #3): sorts low priority first; the inbox should show high first.
 export const byPriority = (list) => [...list].sort((a, b) => RANK[a.priority] - RANK[b.priority]);
