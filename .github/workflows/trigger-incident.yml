@@ -1,0 +1,15 @@
+# Simulates a bad deploy for the Incident line: turns on new_ticket_view, which makes ticket pages return 500.
+name: trigger incident
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  break:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          jq '.new_ticket_view = true' app/src/config/flags.json > /tmp/f && mv /tmp/f app/src/config/flags.json
+          git config user.name "acme-desk-reset[bot]"
+          git config user.email "acme-desk-reset@users.noreply.github.com"
+          git commit -am "feat: enable new ticket view" && git push origin HEAD:main

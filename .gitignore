@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+.env*
+.terraform/
+*.tfstate*
+.terraform.lock.hcl

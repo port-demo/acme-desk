@@ -1,0 +1,38 @@
+# Re-plants the demo state on main: the planted bugs, the vulnerable dependency (CVE), the incident flag,
+# and removes Cloud request files. Restores app/ and infra/ from the `seed` tag in a normal commit (no force push),
+# so the history of what the factory lines merged stays visible.
+name: reset demo
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: What to reset
+        type: choice
+        options: [all, app, infra]
+        default: all
+  schedule:
+    - cron: '0 1 * * *' # nightly, 03:00 Israel time
+permissions:
+  contents: write
+concurrency: { group: reset-demo, cancel-in-progress: false }
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: main }
+      - name: Restore from seed
+        env: { SCOPE: "${{ inputs.scope || 'all' }}" }
+        run: |
+          git fetch --tags --force
+          case "$SCOPE" in app) paths="app";; infra) paths="infra";; *) paths="app infra";; esac
+          # Delete files added since the seed (e.g. new tests, Terraform request files), then restore seeded files.
+          git diff --name-only --diff-filter=A seed HEAD -- $paths | xargs -r git rm -q
+          git checkout seed -- $paths
+          git config user.name "acme-desk-reset[bot]"
+          git config user.email "acme-desk-reset@users.noreply.github.com"
+          if git diff --cached --quiet; then echo "Already at seed state."; exit 0; fi
+          git commit -m "reset: re-plant demo bugs, CVE and incident ($SCOPE)"
+          git push origin HEAD:main
+          echo "### Reset done ($SCOPE)" >> "$GITHUB_STEP_SUMMARY"
+          git show --stat HEAD | tail -n +6 >> "$GITHUB_STEP_SUMMARY"
