@@ -6,7 +6,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <header className="top"><a href="/">Acme Desk</a></header>
+        <header className="top"><a href="/">Acme Desk</a><a href="/settings/integrations">Settings</a></header>
         <main>{children}</main>
       </body>
     </html>

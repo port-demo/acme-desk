@@ -5,3 +5,4 @@ out
 .terraform/
 *.tfstate*
 .terraform.lock.hcl
+!.env.example

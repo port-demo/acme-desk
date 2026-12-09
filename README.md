@@ -33,3 +33,17 @@ npm test
 ```
 
 Maintained by Port Solutions Engineering. The factory lines themselves live in Port (and in port-factory-cli `demo/`).
+
+## Slack notifications (Integrations line)
+Acme Desk posts to a Slack channel when a ticket is **created with priority `urgent`** or an **urgent ticket is reassigned**
+(`POST /api/tickets`, `PATCH /api/tickets/<id>` with `{"assignee": "..."}`). Code: `app/src/integrations/slack/`.
+Delivery is best effort and runs after the response, so Slack problems never fail ticket changes.
+
+| Env var | Kind | Purpose |
+|---|---|---|
+| `SLACK_BOT_TOKEN` | secret | Slack bot token (`chat:write`, `chat:write.public`, `channels:read`; `groups:read` for private channels) |
+| `ACME_DESK_ADMIN_KEY` | secret | Admin key for **Settings > Integrations** (unset = settings locked) |
+| `ACME_DESK_BASE_URL` | config | Origin used for ticket links, e.g. `https://desk.example.com` |
+
+Open **Settings** in the header, enter the admin key, pick a channel, then **Connect** and **Send test message**.
+The channel is kept in memory (resets on restart); see `app/.env.example`.
