@@ -23,8 +23,8 @@ export const search = (list, q) => {
   return list.filter((t) => t.title.toLowerCase().includes(needle));
 };
 
-// BUG (planted, issue #3): sorts low priority first; the inbox should show high first.
-export const byPriority = (list) => [...list].sort((a, b) => RANK[a.priority] - RANK[b.priority]);
+// Highest priority first (urgent, high, medium, low).
+export const byPriority = (list) => [...list].sort((a, b) => RANK[b.priority] - RANK[a.priority]);
 
 // BUG (planted, issue #4): month is zero-based, so dates show one month early.
 export const formatDate = (iso) => {
