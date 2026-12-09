@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto';
-import template from 'lodash/template.js';
 
 // Seed data and helpers for Acme Desk. Kept tiny on purpose: this is a Port software factory demo app.
 const seedTickets = [
@@ -100,5 +99,4 @@ export const reassignTicket = (id, assignee, list = tickets) => {
   return { ticket, event: makeEvent('ticket.reassigned', ticket, { previousAssignee: previous }) };
 };
 
-// Planted CVE (CVE-2021-23337): lodash 4.17.20 `template` is vulnerable to command injection. Fix = bump lodash to >= 4.17.21.
-export const greeting = (name) => template('Hello <%= name %>, welcome to Acme Desk')({ name });
+export const greeting = (name) => `Hello ${name}, welcome to Acme Desk`;

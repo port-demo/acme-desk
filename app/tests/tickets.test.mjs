@@ -17,7 +17,8 @@ test('greeting renders the name as data, not as template code', () => {
   assert.equal(greeting('Ada'), 'Hello Ada, welcome to Acme Desk');
   assert.equal(greeting('<%= 1 + 1 %>'), 'Hello <%= 1 + 1 %>, welcome to Acme Desk');
 });
-test('installed lodash is the patched 4.17.21', async () => {
+test('lodash is no longer a dependency', async () => {
   const { createRequire } = await import('node:module');
-  assert.equal(createRequire(import.meta.url)('lodash/package.json').version, '4.17.21');
+  const pkg = createRequire(import.meta.url)('../package.json');
+  assert.equal(pkg.dependencies.lodash, undefined);
 });
