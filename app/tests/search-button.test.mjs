@@ -27,3 +27,26 @@ test('Search button label meets WCAG AA contrast (4.5:1) against its background'
   const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   assert.ok(ratio >= 4.5, 'contrast ratio ' + ratio.toFixed(2) + ' is below 4.5');
 });
+
+const hoverMatch = css.match(/\.btn-search:hover\s*\{([^}]*)\}/);
+const hoverProp = (name) => {
+  const m = hoverMatch[1].match(new RegExp('(?:^|[;\\s])' + name + ':\\s*([^;]+)'));
+  return m ? m[1].trim().toLowerCase() : undefined;
+};
+
+test('Search button has a :hover style with a darker blue background', () => {
+  assert.ok(hoverMatch, '.btn-search:hover rule is missing');
+  const bg = hoverProp('background');
+  assert.ok(bg, ':hover rule must set background');
+  assert.notEqual(bg, prop('background'));
+  assert.ok(luminance(bg) < luminance(prop('background')), ':hover background must be darker');
+});
+
+test('Search button label stays white and readable on :hover', () => {
+  assert.ok(hoverMatch, '.btn-search:hover rule is missing');
+  const color = hoverProp('color') ?? prop('color');
+  assert.equal(color, '#fff');
+  const [a, b] = [luminance(color), luminance(hoverProp('background'))];
+  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  assert.ok(ratio >= 4.5, 'hover contrast ratio ' + ratio.toFixed(2) + ' is below 4.5');
+});

@@ -6,6 +6,7 @@ main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
 .search { display: flex; gap: 8px; margin: 16px 0; }
 .search input { flex: 1; padding: 8px; border: 1px solid #ccd; border-radius: 6px; }
 .btn-search { background: #3b2fc9; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; }
+.btn-search:hover { background: #2a21a0; color: #fff; }
 .tickets { list-style: none; padding: 0; }
 .ticket { background: #fff; border-radius: 8px; padding: 12px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; border-left: 4px solid #ccd; }
 .ticket.high { border-left-color: #d33; }
