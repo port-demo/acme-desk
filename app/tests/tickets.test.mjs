@@ -1,7 +1,7 @@
 // Passing tests for behavior that works today. The bug line's reproduce stage adds a failing test per bug.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tickets, findTicket, openCount, search, greeting } from '../src/lib/tickets.mjs';
+import { tickets, findTicket, openCount, search, greeting, byPriority } from '../src/lib/tickets.mjs';
 
 test('seed has five tickets', () => assert.equal(tickets.length, 5));
 test('findTicket returns a ticket by id', () => assert.equal(findTicket('T-102').customer, 'Initech'));
@@ -21,3 +21,21 @@ test('installed lodash is the patched 4.17.21', async () => {
   const { createRequire } = await import('node:module');
   assert.equal(createRequire(import.meta.url)('lodash/package.json').version, '4.17.21');
 });
+
+test('byPriority orders urgent, high, medium, low', () => {
+  const mk = (id, priority) => ({ id, priority });
+  const list = [mk('a', 'low'), mk('b', 'medium'), mk('c', 'urgent'), mk('d', 'high')];
+  assert.deepEqual(byPriority(list).map((t) => t.id), ['c', 'd', 'b', 'a']);
+});
+test('byPriority puts high before low on the seed data', () => {
+  assert.deepEqual(byPriority(tickets).map((t) => t.id), ['T-101', 'T-104', 'T-102', 'T-103', 'T-105']);
+});
+test('byPriority does not mutate its input', () => {
+  const before = tickets.map((t) => t.id);
+  byPriority(tickets);
+  assert.deepEqual(tickets.map((t) => t.id), before);
+});
+test('byPriority keeps the order on search results', () => {
+  assert.deepEqual(byPriority(search([...tickets].reverse(), 'o')).map((t) => t.priority), ['high', 'high', 'medium', 'low', 'low']);
+});
+
