@@ -34,12 +34,12 @@ const hoverProp = (name) => {
   return m ? m[1].trim().toLowerCase() : undefined;
 };
 
-test('Search button has a :hover style with a darker blue background', () => {
+test('Search button has a :hover style with a slightly lighter blue background', () => {
   assert.ok(hoverMatch, '.btn-search:hover rule is missing');
   const bg = hoverProp('background');
   assert.ok(bg, ':hover rule must set background');
   assert.notEqual(bg, prop('background'));
-  assert.ok(luminance(bg) < luminance(prop('background')), ':hover background must be darker');
+  assert.ok(luminance(bg) > luminance(prop('background')), ':hover background must be lighter');
 });
 
 test('Search button label stays white and readable on :hover', () => {
@@ -49,4 +49,15 @@ test('Search button label stays white and readable on :hover', () => {
   const [a, b] = [luminance(color), luminance(hoverProp('background'))];
   const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   assert.ok(ratio >= 4.5, 'hover contrast ratio ' + ratio.toFixed(2) + ' is below 4.5');
+});
+
+test('Search button fades in its :hover style with a short transition', () => {
+  const m = rule.match(/(?:^|[;\s])transition:\s*([^;]+)/);
+  assert.ok(m, '.btn-search must define a transition');
+  const value = m[1].trim().toLowerCase();
+  assert.match(value, /background/);
+  const secs = value.match(/(\d*\.?\d+)(ms|s)\b/);
+  assert.ok(secs, 'transition needs a duration');
+  const ms = secs[2] === 's' ? parseFloat(secs[1]) * 1000 : parseFloat(secs[1]);
+  assert.ok(ms > 0 && ms <= 300, 'transition duration should be short (<= 300ms), got ' + ms + 'ms');
 });
