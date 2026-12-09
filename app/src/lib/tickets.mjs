@@ -26,10 +26,10 @@ export const search = (list, q) => {
 // BUG (planted, issue #3): sorts low priority first; the inbox should show high first.
 export const byPriority = (list) => [...list].sort((a, b) => RANK[a.priority] - RANK[b.priority]);
 
-// BUG (planted, issue #4): month is zero-based, so dates show one month early.
+// getUTCMonth() is zero-based, so add 1.
 export const formatDate = (iso) => {
   const d = new Date(iso);
-  return `${d.getUTCFullYear()}-${String(d.getUTCMonth()).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
 };
 
 export const findTicket = (id) => tickets.find((t) => t.id === id);
