@@ -11,8 +11,7 @@ export const tickets = [
 
 const RANK = { high: 3, medium: 2, low: 1 };
 
-// BUG (planted, issue #1): counts every ticket, not only open ones.
-export const openCount = (list) => list.filter((t) => t.status !== undefined).length;
+export const openCount = (list) => list.filter((t) => t.status === 'open').length;
 
 // BUG (planted, issue #2): search is case-sensitive, so "invoice" finds nothing.
 export const search = (list, q) => list.filter((t) => t.title.includes(q));
