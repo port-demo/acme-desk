@@ -1,13 +1,11 @@
-import { tickets, openCount, search, byPriority, formatDate } from '../lib/tickets.mjs';
+import { tickets, inboxHeading, search, byPriority, formatDate } from '../lib/tickets.mjs';
 
 export default async function Home({ searchParams }) {
   const { q = '' } = await searchParams;
   const list = byPriority(q ? search(tickets, q) : tickets);
   return (
     <section>
-      <h1>
-        Inbox <span className="badge" data-testid="open-count">{openCount(tickets)} open</span>
-      </h1>
+      <h1 data-testid="open-count">{inboxHeading(list)}</h1>
       <form className="search">
         <input name="q" defaultValue={q} placeholder="Search tickets" />
         {/* BUG (planted, issue #5): the button text is the same color as its background. */}

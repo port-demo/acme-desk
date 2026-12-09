@@ -17,6 +17,8 @@ const RANK = { urgent: 4, high: 3, medium: 2, low: 1 };
 
 export const openCount = (list) => list.filter((t) => t.status === 'open').length;
 
+export const inboxHeading = (list) => `Inbox (${openCount(list)} open)`;
+
 // Case-insensitive title search.
 export const search = (list, q) => {
   const needle = q.toLowerCase();
