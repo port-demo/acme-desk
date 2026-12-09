@@ -10,7 +10,6 @@ export default async function Home({ searchParams }) {
       </h1>
       <form className="search">
         <input name="q" defaultValue={q} placeholder="Search tickets" />
-        {/* BUG (planted, issue #5): the button text is the same color as its background. */}
         <button type="submit" className="btn-search">Search</button>
       </form>
       <ul className="tickets">
