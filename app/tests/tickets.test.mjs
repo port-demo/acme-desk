@@ -18,7 +18,7 @@ test('byPriority lists urgent before high', () => {
 });
 
 test('byPriority orders search results too', () =>
-  assert.deepEqual(ids(byPriority(search(tickets, 'o'))), ['T-101', 'T-104', 'T-102', 'T-103']));
+  assert.deepEqual(ids(byPriority(search(tickets, 'o'))), ['T-101', 'T-104', 'T-102', 'T-103', 'T-105']));
 
 test('byPriority does not mutate its input', () => {
   const before = ids(tickets);
