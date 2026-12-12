@@ -9,7 +9,7 @@ export const tickets = [
   { id: 'T-105', title: 'Typo on pricing page', status: 'closed', priority: 'low', customer: 'Stark', createdAt: '2026-12-05T13:22:00Z' },
 ];
 
-const RANK = { urgent: 4, high: 3, medium: 2, low: 1 };
+const RANK = { high: 3, medium: 2, low: 1 };
 
 // BUG (planted, issue #1): counts every ticket, not only open ones.
 export const openCount = (list) => list.filter((t) => t.status !== undefined).length;
@@ -17,8 +17,8 @@ export const openCount = (list) => list.filter((t) => t.status !== undefined).le
 // BUG (planted, issue #2): search is case-sensitive, so "invoice" finds nothing.
 export const search = (list, q) => list.filter((t) => t.title.includes(q));
 
-// Highest priority first (urgent > high > medium > low). Unknown priorities sort last.
-export const byPriority = (list) => [...list].sort((a, b) => (RANK[b.priority] ?? 0) - (RANK[a.priority] ?? 0));
+// BUG (planted, issue #3): sorts low priority first; the inbox should show high first.
+export const byPriority = (list) => [...list].sort((a, b) => RANK[a.priority] - RANK[b.priority]);
 
 // BUG (planted, issue #4): month is zero-based, so dates show one month early.
 export const formatDate = (iso) => {
