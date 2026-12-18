@@ -9,7 +9,7 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "next": "15.5.7",
+    "next": "15.5.31",
     "react": "19.2.1",
     "react-dom": "19.2.1",
     "lodash": "4.17.20"
